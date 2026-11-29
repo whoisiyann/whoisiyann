@@ -20,7 +20,7 @@
 
 <div align="center">
     <a href="https://ianjunio.vercel.app/">
-        <img src="https://api.microlink.io/?url=https%3A%2F%2Fianjunio.vercel.app%2F&screenshot=true&meta=false&embed=screenshot.url&viewport.width=1200&viewport.height=630" width="600" alt="Ian Junio's Portfolio" />
+        <img src="https://image.thum.io/get/width/1200/crop/630/https://ianjunio.vercel.app/" width="600" alt="Ian Junio's Portfolio" />
     </a>
 </div>
 
