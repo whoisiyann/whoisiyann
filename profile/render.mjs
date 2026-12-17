@@ -674,7 +674,7 @@ function normalizeStats(raw) {
   const num = (v) => Math.max(0, Math.floor(Number(v) || 0));
   const languages = (Array.isArray(raw.languages) ? raw.languages : [])
     .filter((l) => l && typeof l.name === 'string')
-    .slice(0, 8)
+    .slice(0, 9)
     .map((l) => ({
       name: l.name,
       color: /^#[0-9a-fA-F]{3,8}$/.test(String(l.color || '')) ? l.color : '#8B8B8B',
@@ -1060,27 +1060,39 @@ async function renderStats(themeName, stats, pixelAvailable) {
   });
   c1.push(`<g clip-path="url(#langbar)">${segments.join('')}</g>`);
 
-  const colW = 274;
-  const colGap = 26;
+  const cols = 3;
+  const colGap = 16;
+  const colW = (barW - colGap * (cols - 1)) / cols;
   const legendY = 108;
-  const rowStep = 23;
-  langs.forEach((l, i) => {
-    const col = i % 2;
-    const row = Math.floor(i / 2);
+  const rowStep = 24;
+  const legendSize = 9.5;
+  const legendTrack = 1.1;
+  const legendCharW = legendSize * 0.62 + legendTrack;
+  const dotX = 3;
+  const dotR = 3;
+  const textX = 12;
+  const pctGap = 5;
+  const colPad = 4;
+  const maxPctChars = '100.0%'.length;
+  const maxNameChars = Math.max(1, Math.floor((colW - colPad - textX - pctGap - maxPctChars * legendCharW) / legendCharW));
+  langs.slice(0, 9).forEach((l, i) => {
+    const col = i % cols;
+    const row = Math.floor(i / cols);
     const x = pad + col * (colW + colGap);
     const y = legendY + row * rowStep;
-    const name = String(l.name).slice(0, 16).toUpperCase();
-    c1.push(`<rect x="${n(x)}" y="${n(y - 8)}" width="8" height="8" rx="2" fill="${esc(l.color)}"/>`);
-    c1.push(kit.m({ x: x + 15, y, str: name, size: 9.5, fill: th.ink, spacing: 1.1 }));
+    const name = String(l.name).slice(0, maxNameChars).toUpperCase();
+    const pct = `${(Number(l.percent) || 0).toFixed(1)}%`;
+    const nameX = x + textX;
+    c1.push(`<circle cx="${n(x + dotX)}" cy="${n(y - 3.4)}" r="${dotR}" fill="${esc(l.color)}"/>`);
+    c1.push(kit.m({ x: nameX, y, str: name, size: legendSize, fill: th.ink, spacing: legendTrack }));
     c1.push(
       kit.m({
-        x: x + colW,
+        x: nameX + name.length * legendCharW + pctGap,
         y,
-        str: `${(Number(l.percent) || 0).toFixed(1)}%`,
-        size: 9.5,
+        str: pct,
+        size: legendSize,
         fill: th.secondary,
-        anchor: 'end',
-        spacing: 1.1,
+        spacing: legendTrack,
       }),
     );
   });

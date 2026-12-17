@@ -259,7 +259,7 @@ for (const repo of repoNodes) {
 const totalBytes = [...sizes.values()].reduce((sum, size) => sum + size, 0);
 const languages = [...sizes.entries()]
   .sort((a, b) => b[1] - a[1])
-  .slice(0, 8)
+  .slice(0, 9)
   .map(([name, size]) => ({
     name,
     color: colors.get(name) || '#8B8B8B',
