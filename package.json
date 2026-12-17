@@ -1,0 +1,20 @@
+{
+  "name": "whoisiyann-profile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub profile README with animated SVG cards in the bryl-minimal design language.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "fetch": "node profile/fetch.mjs",
+    "render": "node profile/render.mjs",
+    "build": "node profile/fetch.mjs && node profile/render.mjs",
+    "preview": "node profile/preview.mjs"
+  },
+  "dependencies": {
+    "sharp": "0.35.6",
+    "subset-font": "2.10.0"
+  }
+}
