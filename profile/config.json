@@ -1,0 +1,35 @@
+{
+  "username": "whoisiyann",
+  "name": "YAN",
+  "role": "",
+  "location": "Honolulu, Hawaii, USA",
+  "banner": {
+    "src": "assets/programming-banner.png",
+    "alt": "Programming banner"
+  },
+  "photo": "profile/photo.png",
+  "portfolio": {
+    "label": "PORTFOLIO",
+    "url": "https://ianjunio.vercel.app/",
+    "thumbnail": "https://image.thum.io/get/width/1200/crop/630/https://ianjunio.vercel.app/",
+    "alt": "Ian Junio's Portfolio",
+    "caption": "ianjunio.vercel.app",
+    "local": "assets/portfolio.png"
+  },
+  "activity": {
+    "heading": "01 — github activity",
+    "sampleToday": "2026-12-17"
+  },
+  "footer": {
+    "label": "TERMINAL",
+    "command": "git push origin main",
+    "done": "Everything up-to-date"
+  },
+  "cards": {
+    "width": 1280,
+    "headerHeight": 420,
+    "activityHeight": 440,
+    "footerHeight": 220,
+    "loopSeconds": 12
+  }
+}

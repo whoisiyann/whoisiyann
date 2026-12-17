@@ -1,25 +1,39 @@
-<h1 align="center">Ian Christopher Junio</h1>
-
 <div align="center">
-    <picture><img src="./assets/programming-banner.png"></picture>
+  <picture>
+    <img src="./assets/programming-banner.png" alt="Programming banner" width="100%" />
+  </picture>
 </div>
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/header-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./profile/cards/header-light.svg" />
+  <img src="./profile/cards/header-light.svg" alt="YAN — Honolulu, Hawaii, USA" width="100%" />
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light.svg" />
+  <img src="./profile/cards/stats-light.svg" alt="GitHub stats: top languages, current and longest streak, commits, pull requests and issues" width="100%" />
+</picture>
 
 <div align="center">
-    <img src="https://github-readme-stats-ian.vercel.app/api/top-langs?username=whoisiyann&locale=en&hide_title=true&layout=compact&card_width=350&langs_count=8&order=2&hide=css,html&bg_color=15131C&text_color=C1B1FF&border_color=322D5B&hide_border=true&border_radius=16&v=2" height="165" alt="whoisiyann's Top Languages" />
-    <img src="https://github-readme-streak-stats.herokuapp.com/?user=whoisiyann&theme=material-palenight&currStreakNum=ffffff&background=15131C&border=40317A&currStreakLabel=C1B1FF&fire=FF6B00&ring=C693EA&dates=C1B1FF&sideNums=ffffff&sideLabels=C1B1FF&stroke=322D5B&hide_border=true&border_radius=16" height="160" alt="whoisiyann's Github Streak" /> <br />
-    <img src="https://github-readme-stats-ian.vercel.app/api?username=whoisiyann&show_icons=true&theme=material-palenight&rank_icon=github&hide=stars,contribs&hide_border=true&include_all_commits=true&hide_title=true&border_radius=16&card_width=495&bg_color=15131C&text_color=C1B1FF&title_color=C1B1FF&icon_color=C693EA&border_color=322D5B&v=2" height="120" alt="whoisiyann's Github Stats" /> <br />
+  <samp>PORTFOLIO</samp>
+  <br /><br />
+  <a href="https://ianjunio.vercel.app/">
+    <img src="https://image.thum.io/get/width/1200/crop/630/https://ianjunio.vercel.app/" width="600" alt="Ian Junio's Portfolio" />
+  </a>
+  <br />
+  <a href="https://ianjunio.vercel.app/"><samp>ianjunio.vercel.app</samp></a>
 </div>
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/activity-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./profile/cards/activity-light.svg" />
+  <img src="./profile/cards/activity-light.svg" alt="GitHub activity: 483 contributions in the last year, longest streak 18 days" width="100%" />
+</picture>
 
-<h3 align="center">Portfolio</h3>
-
-<div align="center">
-    <a href="https://ianjunio.vercel.app/">
-        <img src="https://image.thum.io/get/width/1200/crop/630/https://ianjunio.vercel.app/" width="600" alt="Ian Junio's Portfolio" />
-    </a>
-</div>
-
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/footer-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./profile/cards/footer-light.svg" />
+  <img src="./profile/cards/footer-light.svg" alt="git push origin main — Everything up-to-date" width="100%" />
+</picture>
