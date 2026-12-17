@@ -16,15 +16,13 @@
   <img src="./profile/cards/stats-light.svg" alt="GitHub stats: top languages, current and longest streak, commits, pull requests and issues" width="100%" />
 </picture>
 
-<div align="center">
-  <samp>PORTFOLIO</samp>
-  <br /><br />
-  <a href="https://ianjunio.vercel.app/">
-    <img src="https://image.thum.io/get/width/1200/crop/630/https://ianjunio.vercel.app/" width="600" alt="Ian Junio's Portfolio" />
-  </a>
-  <br />
-  <a href="https://ianjunio.vercel.app/"><samp>ianjunio.vercel.app</samp></a>
-</div>
+<a href="https://ianjunio.vercel.app/">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/portfolio-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./profile/cards/portfolio-light.svg" />
+  <img src="./profile/cards/portfolio-light.svg" alt="Ian Junio's Portfolio" width="100%" />
+</picture>
+</a>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/activity-dark.svg" />

@@ -11,10 +11,8 @@
   "portfolio": {
     "label": "PORTFOLIO",
     "url": "https://ianjunio.vercel.app/",
-    "thumbnail": "https://image.thum.io/get/width/1200/crop/630/https://ianjunio.vercel.app/",
     "alt": "Ian Junio's Portfolio",
-    "caption": "ianjunio.vercel.app",
-    "local": "assets/portfolio.png"
+    "caption": "ianjunio.vercel.app"
   },
   "activity": {
     "heading": "01 — github activity",

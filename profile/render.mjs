@@ -26,6 +26,8 @@ const HEADER_H = Number(config.cards?.headerHeight) || 420;
 const ACTIVITY_H = Number(config.cards?.activityHeight) || 440;
 const STATS_H = Number(config.cards?.statsHeight) || 404;
 const FOOTER_H = Number(config.cards?.footerHeight) || 220;
+const PORTFOLIO_H = Number(config.cards?.portfolioHeight) || 810;
+const PORTFOLIO_IMG = { x: 48, y: 96, w: 1184, h: 666, r: 14 };
 const T = Number(config.cards?.loopSeconds) || 12;
 
 const USERNAME = String(config.username || '').trim();
@@ -1258,6 +1260,85 @@ async function renderFooter(themeName, pixelAvailable) {
 }
 
 // ---------------------------------------------------------------------------
+// card 7: portfolio (1280x810) — embedded screenshot in a framed card
+// ---------------------------------------------------------------------------
+
+async function loadPortfolioImage(themeName, quality = 78) {
+  const relPath = `assets/portfolio-${themeName}.png`;
+  const file = path.join(ROOT, relPath);
+  let source;
+  try {
+    source = await fs.readFile(file);
+  } catch (error) {
+    if (error.code === 'ENOENT') {
+      throw new Error(`render: missing portfolio screenshot ${relPath} — add it before rendering the portfolio card.`);
+    }
+    throw error;
+  }
+  const resized = await sharp(source)
+    .resize(PORTFOLIO_IMG.w, PORTFOLIO_IMG.h, { fit: 'cover', position: 'centre' })
+    .webp({ quality, effort: 6 })
+    .toBuffer();
+  return resized.toString('base64');
+}
+
+async function renderPortfolio(themeName, pixelAvailable) {
+  const th = THEMES[themeName];
+  const kit = makeTextKit(pixelAvailable);
+  const defs = [];
+  const body = [];
+
+  const label = String(config.portfolio?.label || 'PORTFOLIO').toUpperCase();
+  const caption = String(config.portfolio?.caption || 'ianjunio.vercel.app');
+
+  body.push(cardShell(W, PORTFOLIO_H, th));
+
+  const hal = halftone({
+    id: 'hp',
+    th,
+    x: 800,
+    y: 0,
+    w: 480,
+    h: 210,
+    cx: 1246,
+    cy: 10,
+    r: 310,
+    opacity: themeName === 'light' ? 0.5 : 0.4,
+  });
+  defs.push(hal.defs);
+  body.push(hal.rect);
+
+  // micro labels, matching the stats card
+  body.push(`<rect x="48" y="42" width="5" height="5" rx="1" fill="${th.ink}"/>`);
+  body.push(kit.m({ x: 60, y: 50, str: label, size: 10, fill: th.secondary, spacing: LABEL_TRACK }));
+  body.push(kit.m({ x: W - 48, y: 50, str: caption, size: 10, fill: th.secondary, anchor: 'end', spacing: LABEL_TRACK }));
+
+  // screenshot, clipped to rounded corners, with a hairline border on top
+  const { x, y, w, h, r } = PORTFOLIO_IMG;
+  defs.push(`<clipPath id="pfc"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/></clipPath>`);
+
+  const maxSvgBytes = 500 * 1024;
+  const style = await styleBlock(kit, pixelAvailable, '', '');
+  let doc = '';
+  for (const quality of [78, 70, 62, 54, 46]) {
+    const base64 = await loadPortfolioImage(themeName, quality);
+    const image = `<image href="data:image/webp;base64,${base64}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#pfc)"/>`;
+    const border = `<rect x="${x + 0.5}" y="${y + 0.5}" width="${w - 1}" height="${h - 1}" rx="${r}" fill="none" stroke="${th.border}" stroke-width="1"/>`;
+    doc = svgDoc({
+      width: W,
+      height: PORTFOLIO_H,
+      title: `${label} — ${caption}`,
+      desc: `Portfolio card with the ${caption} screenshot framed in a rounded rectangle.`,
+      style,
+      defs: defs.join(''),
+      body: `${body.join('\n')}\n${image}\n${border}`,
+    });
+    if (Buffer.byteLength(doc) <= maxSvgBytes) return doc;
+  }
+  throw new Error(`render: portfolio-${themeName}.svg is over 500 KB even after compression — use a smaller screenshot.`);
+}
+
+// ---------------------------------------------------------------------------
 // README.md
 // ---------------------------------------------------------------------------
 
@@ -1300,15 +1381,9 @@ function buildReadme(calendar, streak, stats, portfolio) {
 
   // 3. portfolio
   if (portfolio) {
-    out.push('<div align="center">');
-    out.push(`  <samp>${esc(portfolio.label)}</samp>`);
-    out.push('  <br /><br />');
-    out.push(`  <a href="${esc(portfolio.url)}">`);
-    out.push(`    <img src="${esc(rel(portfolio.thumbnail))}" width="600" alt="${esc(portfolio.alt)}" />`);
-    out.push('  </a>');
-    out.push('  <br />');
-    out.push(`  <a href="${esc(portfolio.url)}"><samp>${esc(portfolio.caption)}</samp></a>`);
-    out.push('</div>');
+    out.push(`<a href="${esc(portfolio.url)}">`);
+    out.push(...cardPicture('profile/cards/portfolio', portfolio.alt, '100%'));
+    out.push('</a>');
     out.push('');
   }
 
@@ -1335,17 +1410,14 @@ async function exists(file) {
   }
 }
 
-async function resolvePortfolio() {
+function resolvePortfolio() {
   const p = config.portfolio;
   if (!p || typeof p !== 'object') return null;
   const url = String(p.url || '').trim();
   if (!url) return null;
-  const local = String(p.local || 'assets/portfolio.png').replace(/^\.?\//, '');
-  const hasLocal = await exists(path.join(ROOT, local));
   return {
     label: String(p.label || 'PORTFOLIO').toUpperCase(),
     url,
-    thumbnail: hasLocal ? local : String(p.thumbnail || ''),
     alt: String(p.alt || "Ian Junio's Portfolio"),
     caption: String(p.caption || url.replace(/^https?:\/\//, '').replace(/\/$/, '')),
   };
@@ -1365,7 +1437,7 @@ async function main() {
   const calendar = { ...loaded, levels: computeLevels(days) };
   const streak = longestStreak(days);
   const statsData = resolveStats(calendar, loaded.raw);
-  const portfolio = await resolvePortfolio();
+  const portfolio = resolvePortfolio();
 
   const files = [];
   for (const theme of ['light', 'dark']) {
@@ -1373,6 +1445,9 @@ async function main() {
     files.push([`stats-${theme}.svg`, await renderStats(theme, statsData, pixelAvailable)]);
     files.push([`activity-${theme}.svg`, await renderActivity(theme, calendar, pixelAvailable, streak)]);
     files.push([`footer-${theme}.svg`, await renderFooter(theme, pixelAvailable)]);
+    if (portfolio) {
+      files.push([`portfolio-${theme}.svg`, await renderPortfolio(theme, pixelAvailable)]);
+    }
   }
   for (const [name, content] of files) {
     await fs.writeFile(path.join(CARDS_DIR, name), content, 'utf8');
@@ -1396,6 +1471,7 @@ export {
   renderStats,
   renderActivity,
   renderFooter,
+  renderPortfolio,
   buildPortrait,
   sampleCalendar,
   normalizeCalendar,
