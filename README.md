@@ -27,7 +27,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/activity-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./profile/cards/activity-light.svg" />
-  <img src="./profile/cards/activity-light.svg" alt="GitHub activity: 492 contributions in the last year, longest streak 22 days" width="100%" />
+  <img src="./profile/cards/activity-light.svg" alt="GitHub activity: 493 contributions in the last year, longest streak 23 days" width="100%" />
 </picture>
 
 <picture>
