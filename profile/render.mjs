@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // profile/render.mjs
-// Draws every profile card twice (light + dark) into profile/cards/ and writes
-// README.md. Styling follows the bryl-minimal design language: monochrome,
+// Draws every profile card twice (light + dark) into profile/cards/.
+// Pass --write-readme to replace the custom README with the card layout.
+// Styling follows the bryl-minimal design language: monochrome,
 // typography first, tiny tracked uppercase mono labels, hairline borders,
 // soft large-radius cards, a subtle halftone dot texture.
 //
@@ -1466,12 +1467,14 @@ async function main() {
     console.log(`render: wrote profile/cards/${name} (${(Buffer.byteLength(content) / 1024).toFixed(1)} KB)`);
   }
 
-  const readme = buildReadme(calendar, streak, statsData, portfolio);
-  await fs.writeFile(path.join(ROOT, 'README.md'), readme, 'utf8');
+  if (process.argv.includes('--write-readme')) {
+    const readme = buildReadme(calendar, streak, statsData, portfolio);
+    await fs.writeFile(path.join(ROOT, 'README.md'), readme, 'utf8');
+    console.log('render: wrote README.md');
+  }
   console.log(
     `render: using ${calendar.sample ? 'SAMPLE' : 'REAL'} data — ${fmtInt(calendar.total)} contributions in the last year, longest streak ${streak.length} ${streak.length === 1 ? 'day' : 'days'} (${statsData.sample ? 'SAMPLE' : 'REAL'} stats)`,
   );
-  console.log('render: wrote README.md');
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
